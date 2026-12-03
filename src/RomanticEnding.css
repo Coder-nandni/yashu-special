@@ -1,0 +1,247 @@
+.romantic-ending {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: #070203;
+  animation: ending-scene-in 900ms ease-out both;
+}
+
+.ending-aura {
+  position: absolute;
+  z-index: -1;
+  inset: -10%;
+  background: radial-gradient(
+    ellipse at 52% 47%,
+    rgba(184, 12, 39, 0.28) 0%,
+    rgba(103, 10, 32, 0.16) 38%,
+    rgba(30, 4, 13, 0.08) 67%,
+    transparent 78%
+  );
+  filter: blur(28px);
+  animation: aura-breathe 7s ease-in-out infinite;
+}
+
+.ending-art-frame {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 850ms ease-out;
+}
+
+.ending-reference-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+
+.ending-particle-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 850ms ease-out;
+}
+
+.is-formed .ending-art-frame {
+  opacity: 1;
+}
+
+.is-formed .ending-particle-canvas {
+  opacity: 1;
+}
+
+.ending-sparkles,
+.ending-petals,
+.ending-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ending-sparkles {
+  z-index: 2;
+}
+
+.ending-sparkles span {
+  position: absolute;
+  top: var(--sparkle-top);
+  left: var(--sparkle-left);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffe4e9;
+  box-shadow: 0 0 8px 2px rgba(255, 87, 118, 0.78);
+  opacity: 0;
+  animation: sparkle-float var(--sparkle-duration) ease-in-out var(--sparkle-delay) infinite;
+}
+
+.ending-sparkles span::before,
+.ending-sparkles span::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  content: "";
+  border-radius: 50%;
+  background: inherit;
+  transform: translate(-50%, -50%);
+}
+
+.ending-sparkles span::before {
+  width: 1px;
+  height: 12px;
+}
+
+.ending-sparkles span::after {
+  width: 12px;
+  height: 1px;
+}
+
+.ending-petals {
+  z-index: 3;
+}
+
+.ending-petals span {
+  position: absolute;
+  top: -12vh;
+  left: var(--petal-left);
+  width: var(--petal-size);
+  height: calc(var(--petal-size) * 1.55);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #ff8791 0%, #ed1838 52%, #8f071d 100%);
+  box-shadow: 0 0 10px rgba(255, 35, 67, 0.42);
+  opacity: 0;
+  transform: rotate(var(--petal-rotation));
+  animation: petal-fall var(--petal-duration) ease-in-out var(--petal-delay) infinite;
+}
+
+.ending-hearts {
+  z-index: 4;
+}
+
+.ending-heart {
+  position: absolute;
+  top: 63%;
+  left: 55%;
+  width: var(--heart-size);
+  height: var(--heart-size);
+  overflow: visible;
+  fill: var(--heart-color);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--heart-color), transparent 24%));
+  opacity: 0;
+  animation: heart-flight var(--heart-duration) cubic-bezier(0.2, 0.6, 0.35, 1) var(--heart-delay) infinite;
+}
+
+@keyframes ending-scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sparkle-float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.45);
+  }
+  45%,
+  65% {
+    opacity: 0.9;
+    transform: translateY(-7px) scale(1);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(var(--petal-rotation));
+  }
+  12% {
+    opacity: 0.82;
+  }
+  86% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift), 118vh, 0)
+      rotate(calc(var(--petal-rotation) + 360deg));
+  }
+}
+
+@keyframes heart-flight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  14% {
+    opacity: 0.84;
+  }
+  42% {
+    opacity: 0.8;
+    transform: translate(calc(-50% + var(--heart-spread)), -50%)
+      scale(var(--heart-scale));
+  }
+  58% {
+    opacity: 0.76;
+    transform: translate(
+        calc(-50% + var(--heart-spread)),
+        calc(-50% - 10vh)
+      )
+      scale(var(--heart-scale));
+  }
+  76% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--heart-drift)),
+        calc(-50% + var(--heart-rise))
+      )
+      scale(var(--heart-scale))
+      rotate(18deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .ending-heart {
+    left: 56%;
+    top: 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending-aura,
+  .ending-sparkles span,
+  .ending-petals span,
+  .ending-heart {
+    animation-duration: 16s;
+  }
+}
