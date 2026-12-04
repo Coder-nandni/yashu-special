@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import RomanticEnding from './RomanticEnding.jsx'
 
-const PORTRAIT_SOURCE = '/assets/portrait.jpg'
+const PORTRAIT_SOURCE = `${import.meta.env.BASE_URL}assets/portrait.jpg`
 const PARTICLE_LIMIT = 11000
 const TWO_PI = Math.PI * 2
 const ROSE_ASSEMBLY_END = 6000

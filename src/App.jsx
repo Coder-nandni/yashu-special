@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react'
 import CinematicExperience from './CinematicExperience.jsx'
 import './App.css'
 
-const BACKGROUND_MUSIC_SOURCE = '/assets/ArzKiyaHai.mp3'
+const BACKGROUND_MUSIC_SOURCE = `${import.meta.env.BASE_URL}assets/ArzKiyaHai.mp3`
 
 function App() {
   const handleRenderError = useCallback((message, error) => {

@@ -27,18 +27,21 @@
 .ending-art-frame {
   position: absolute;
   z-index: 0;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 850ms ease-out;
+  left: 50%;
+  bottom: 0;
+  width: min(100vw, 75vh);
+  height: min(100vh, 133.333vw);
+  height: min(100dvh, 133.333vw);
+  transform: translateX(-50%);
 }
 
-.ending-reference-art {
+.ending-character-art {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  user-select: none;
+  overflow: visible;
+  opacity: 0;
+  animation: girl-art-float 7s ease-in-out infinite;
 }
 
 .ending-particle-canvas {
@@ -48,16 +51,77 @@
   display: block;
   width: 100%;
   height: 100%;
-  opacity: 1;
-  transition: opacity 850ms ease-out;
 }
 
-.is-formed .ending-art-frame {
-  opacity: 1;
+.girl-hair-flow {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: girl-hair-sway 6.8s ease-in-out infinite;
 }
 
-.is-formed .ending-particle-canvas {
-  opacity: 1;
+.girl-ribbon {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: girl-ribbon-sway 4.8s ease-in-out infinite;
+}
+
+.girl-hair-glint {
+  stroke-dasharray: 90 55;
+  animation: girl-hair-shine 6s ease-in-out infinite;
+}
+
+.girl-eye-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+}
+
+.girl-eye-left .girl-eye-lid {
+  animation: girl-eye-blink 5.6s ease-in-out infinite;
+  animation-delay: -1.7s;
+}
+
+.girl-eye-right .girl-eye-lid {
+  animation: none;
+}
+
+.is-kiss-active .girl-eye-left .girl-eye-lid {
+  animation: girl-wink 3.4s ease-in-out 1 forwards;
+}
+
+.girl-kiss-hand {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.is-kiss-active .girl-kiss-hand {
+  animation: girl-hand-kiss 2.3s cubic-bezier(0.35, 0, 0.25, 1) 1 forwards;
+}
+
+.is-kiss-active .girl-smile {
+  animation: girl-smile-to-kiss 850ms ease-in-out 1 forwards;
+}
+
+.girl-kiss-lips {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-kiss-active .girl-kiss-lips {
+  animation: girl-lips-pucker 850ms ease-in-out 1 forwards;
+}
+
+.girl-kiss-glow {
+  fill: none;
+  stroke: #ffb3c5;
+  stroke-linecap: round;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 7px rgba(255, 92, 130, 0.9));
+  opacity: 0;
+}
+
+.is-kiss-active .girl-kiss-glow {
+  animation: girl-kiss-breath 2.8s ease-out 950ms both;
 }
 
 .ending-sparkles,
@@ -132,8 +196,8 @@
 
 .ending-heart {
   position: absolute;
-  top: 63%;
-  left: 55%;
+  top: 49%;
+  left: 52%;
   width: var(--heart-size);
   height: var(--heart-size);
   overflow: visible;
@@ -161,6 +225,127 @@
   50% {
     opacity: 1;
     transform: scale(1.04);
+  }
+}
+
+@keyframes girl-art-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.45%) scale(1.012);
+  }
+}
+
+@keyframes girl-hair-sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(3px) rotate(0.35deg);
+  }
+}
+
+@keyframes girl-ribbon-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes girl-hair-shine {
+  0%,
+  100% {
+    stroke-dashoffset: 145;
+    opacity: 0.42;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+
+@keyframes girl-eye-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(0);
+  }
+  45%,
+  47% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes girl-wink {
+  0%,
+  8%,
+  100% {
+    transform: scaleY(0);
+  }
+  12%,
+  55% {
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes girl-hand-kiss {
+  0% {
+    transform: translate(74px, 120px);
+  }
+  42%,
+  58% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-45px, -38px) scale(1.04);
+  }
+}
+
+@keyframes girl-smile-to-kiss {
+  0%,
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.78, 0.7);
+  }
+}
+
+@keyframes girl-lips-pucker {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes girl-kiss-breath {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.55);
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -30px) scale(1.2);
   }
 }
 
@@ -200,24 +385,24 @@
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.3);
   }
-  14% {
-    opacity: 0.84;
+  3% {
+    opacity: 0.9;
   }
-  42% {
-    opacity: 0.8;
-    transform: translate(calc(-50% + var(--heart-spread)), -50%)
-      scale(var(--heart-scale));
-  }
-  58% {
-    opacity: 0.76;
+  38% {
+    opacity: 0.86;
     transform: translate(
         calc(-50% + var(--heart-spread)),
-        calc(-50% - 10vh)
+        calc(-50% + var(--heart-spread-y))
       )
       scale(var(--heart-scale));
   }
-  76% {
-    opacity: 0.68;
+  68% {
+    opacity: 0.78;
+    transform: translate(
+        calc(-50% + var(--heart-drift)),
+        calc(-50% + var(--heart-rise))
+      )
+      scale(var(--heart-scale));
   }
   100% {
     opacity: 0;
@@ -226,18 +411,35 @@
         calc(-50% + var(--heart-rise))
       )
       scale(var(--heart-scale))
-      rotate(18deg);
+      rotate(var(--heart-rotation));
   }
 }
 
 @media (max-width: 600px) {
   .ending-heart {
-    left: 56%;
-    top: 62%;
+    left: 52%;
+    top: 49%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ending-character-art {
+    animation-duration: 16s;
+  }
+
+  .girl-hair-flow,
+  .girl-ribbon,
+  .girl-hair-glint,
+  .girl-eye-lid {
+    animation-duration: 10s;
+  }
+
+  .is-kiss-active .girl-kiss-hand,
+  .is-kiss-active .girl-smile,
+  .is-kiss-active .girl-kiss-lips {
+    animation-duration: 3s;
+  }
+
   .ending-aura,
   .ending-sparkles span,
   .ending-petals span,
